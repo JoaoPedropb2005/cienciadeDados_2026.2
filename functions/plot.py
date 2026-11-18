@@ -1,19 +1,23 @@
-from plotly.graph_objects import Figure
-from functions.download import download_data
 import plotly.express as px
+from plotly.graph_objects import Figure
+from functions.download_data import download_data
 
-
-def plot_history(ticker:str) -> Figure: 
+def plot_history(ticker:str) -> Figure:
     """
-    Plot historical data from Yahoo Finance
+    Plot historical data from Yahoo finance.
 
     Args:
-        ticker(str): The ticker
+        ticker(str): The ticker.
     """
-    df = download_data(ticker, False)
-    return px.line(
-        df, 
+
+    df = download_data(ticker)
+    fig = px.line(
+        df,
         x = 'Date',
         y = 'Close',
-        title = f'{ticker} stock price'
+        title = f'{ticker} stock price.'
     )
+
+    return fig
+
+
